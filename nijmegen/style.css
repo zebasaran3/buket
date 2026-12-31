@@ -1,0 +1,195 @@
+
+/* =========================================
+   SOMEWHERE WE BELONG — FOR BUKET
+   NIJMEGEN
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #000000;
+}
+
+body {
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px 0;
+
+    overflow-x: hidden;
+}
+
+
+/* ARTWORK COMPOSITION */
+
+.artwork {
+    width: min(96vw, 1200px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.scene {
+    position: relative;
+
+    width: min(94vw, 560px);
+
+    aspect-ratio: 736 / 981;
+
+    background: #000000;
+
+    overflow: hidden;
+
+    cursor: pointer;
+}
+
+
+/* CANVAS LAYERS */
+
+canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+#landscape {
+    z-index: 1;
+
+    filter:
+        brightness(1.12)
+        saturate(1.10)
+        contrast(1.02);
+}
+
+#lighting {
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+#particles {
+    z-index: 3;
+
+    pointer-events: none;
+}
+
+
+/* CINEMATIC EDGES */
+
+.vignette {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 4;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at 50% 45%,
+        transparent 48%,
+        rgba(15, 5, 25, 0.08) 72%,
+        rgba(0, 0, 0, 0.38) 100%
+    );
+}
+
+
+/* PURPLE DEDICATION */
+
+.dedication {
+    width: 100%;
+
+    padding: 20px 12px 6px;
+
+    text-align: center;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: clamp(13px, 1.9vh, 19px);
+
+    font-style: italic;
+
+    font-weight: 400;
+
+    letter-spacing: 1.2px;
+
+    line-height: 1.65;
+
+    color: #c29ae8;
+
+    text-shadow:
+        0 0 10px rgba(150, 112, 185, 0.35),
+        0 0 25px rgba(102, 51, 153, 0.15);
+
+    opacity: 1;
+
+    transition: none;
+}
+
+
+/* LOADING MESSAGE */
+
+#loading {
+    position: absolute;
+
+    z-index: 5;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 90%;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    color: #c29ae8;
+}
+
+
+/* MOBILE SCREENS */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px 0;
+    }
+
+    .artwork {
+        width: 98vw;
+    }
+
+    .dedication {
+        font-size: 12px;
+
+        letter-spacing: 0.6px;
+
+        padding-top: 16px;
+    }
+
+}

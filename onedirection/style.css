@@ -1,0 +1,191 @@
+
+/* =========================================
+   ONE DIRECTION — FOR BUKET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    background: #000000;
+}
+
+body {
+    min-height: 100dvh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    overflow-x: hidden;
+}
+
+
+/* MAIN ARTWORK */
+
+.artwork {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 26px;
+}
+
+
+/* PHOTOGRAPH */
+
+.scene {
+    position: relative;
+
+    width: min(94vw, 1400px);
+
+    aspect-ratio: 1200 / 678;
+
+    background: #000000;
+
+    overflow: hidden;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+}
+
+
+/* CANVAS LAYERS */
+
+canvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: block;
+}
+
+#portrait {
+    z-index: 1;
+}
+
+#particles {
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+/* SOFT CINEMATIC EDGES */
+
+.vignette {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(0, 0, 0, 0.10) 80%,
+        rgba(0, 0, 0, 0.35) 100%
+    );
+}
+
+
+/* PURPLE DEDICATION */
+
+.dedication {
+    max-width: 92vw;
+
+    color: #c7a0ee;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-style: italic;
+
+    font-size: clamp(13px, 1.4vw, 20px);
+
+    font-weight: 400;
+
+    letter-spacing: 1.1px;
+
+    line-height: 1.8;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 12px rgba(153, 93, 210, 0.35);
+
+    opacity: 1;
+}
+
+
+/* LOADING MESSAGE */
+
+#loading {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 5;
+
+    width: 90%;
+
+    color: #b38bdd;
+
+    font-family: monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    text-align: center;
+}
+
+
+/* MOBILE VERSION */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .artwork {
+        gap: 18px;
+    }
+
+    .scene {
+        width: 96vw;
+    }
+
+    .dedication {
+        max-width: 88vw;
+
+        font-size: 13px;
+
+        letter-spacing: 0.5px;
+    }
+
+}
+
